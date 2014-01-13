@@ -17,7 +17,7 @@ service keystone {
     authenticate: POST Credential => Token or Error
 }
 
-route tokens [v2.0/tokens]
+route keystone [v2.0/tokens]
 
 client openStackRest provides keystone
 ```
