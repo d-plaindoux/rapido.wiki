@@ -9,12 +9,15 @@ In the following example we specify the keystone authentication service defined 
 OpenStack.
 
 ```
-type Credential = {auth: {passwordCredentials: {username: String, password: String}}}
+type Credential = { username:String, password:String, tenantName: String? }
+
+type Authentication = {auth: {passwordCredentials: {username: String, password: String}}, tenantName: String?}
+
 type Token = {access: {token: {issued_at: String, expires: String, id: String}}}
-type Error = {error: { code:Int, title:	String,	message: String}}
+type Error = {error: { code:Int, title: String, message: String}}
 
 service keystone {
-    authenticate: POST Credential => Token or Error
+    authenticate: Credential => Token or Error = GET BODY[Authentication]
 }
 
 route keystone [v2.0/tokens]
@@ -41,6 +44,6 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> from openstack import *
 >>> os = openStackRest("myhost:5000")
 os = openStackRest("myhost:5000")
->>> os.keystone().authenticate({'auth':{"passwordCredentials":{"username":"...", "password":"..."}}})
+>>> os.keystone().authenticate({"username":"...", "password":"..."})
 {"access":{...}}
 ```
