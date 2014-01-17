@@ -18,6 +18,7 @@ type Error = {error: { code:Int, title: String, message: String}}
 
 service keystone {
     authenticate: Credential => Token or Error = GET BODY[Authentication]
+    endpoints: { tokenId:string } with AuthToken => Endpoints = GET[<tokenId>/endpoints] HEADER[AuthToken]
 }
 
 route keystone [v2.0/tokens]
