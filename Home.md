@@ -16,9 +16,9 @@ type Authentication = {
          @get password:string 
       }, 
       @get tenantName:string? 
-
    } 
 }
+
 type Token = { 
    access:{ 
       token: { 
@@ -28,10 +28,13 @@ type Token = {
       } 
    } 
 }
+
 type Error = { error:{ code:int, title:string, message:string } }
 
 type AuthToken = { @get(token) 'X-Auth-Token':string }
+
 type Endpoints = { @get endpoints:{ name:string, adminURL:string }* }
+
 type Tenants = { @get tenants: { name: string, id: string }* }
 
 service keystone [v2.0/tokens] {
