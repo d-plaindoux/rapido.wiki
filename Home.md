@@ -58,13 +58,13 @@ endpoints = keystoneClient.endpoints()
 
 print "Endpoints:"
 for endpoint in endpoints['endpoints']:
-    print("  " + endpoint['name'] + " => " + endpoint['adminURL'])
+    print "  %s => %s" % (endpoint['name'], endpoint['adminURL'])
 print
 
 tenants = keystoneClient.tenants()
 
 print "Tenants:"
 for tenant in tenants['tenants']:
-    print("  " + tenant['name'] + " => " + tenant['id'])
+    print "  %s => %s" % (tenant['name'], tenant['id'])
 print
 ```
