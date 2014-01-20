@@ -9,22 +9,27 @@ In the following example we specify the keystone authentication service defined 
 OpenStack.
 
 ```
-type Authentication = {auth:{passwordCredentials: {username:string, password:string}}, tenantName:string?}
-type Token = {access:{token: {issued_at:string, expires:string, id:string}}}
-type Access = {access:Token }
-type Error = {error:{ code:int, title:string, message:string}}
+type Authentication = { auth:{ passwordCredentials: { username:string, password:string }, tenantName:string? } }
+type Token = { access:{ token: { issued_at:string, expires:string, id:string } } }
+type Error = { error:{ code:int, title:string, message:string } }
 
 type AuthToken = { 'X-Auth-Token':string }
-type Endpoints = { endpoints:{ name:string}* }
+type Endpoints = { endpoints:{ name:string, adminURL:string }* }
+type Users = { users: { name: string }* }
 
 service keystone {
-    authenticate: Authentication => Token or Error = GET BODY[Authentication]
-    endpoints: { tokenId:string } with AuthToken => Endpoints = GET[<tokenId>/endpoints] HEADER[AuthToken]
-}
+    authenticate: Authentication => Token or Error = POST BODY[Authentication]
+ }
+
+service keystoneClient {
+    endpoints: => Endpoints or Error = GET[tokens/<access.token.id>/endpoints] HEADER[AuthToken]
+    tenants: => Tenants or Error = GET[tenants] HEADER[AuthToken]
+ }
 
 route keystone [v2.0/tokens]
+route keystoneClient(token:Token, authToken: AuthToken) [v2.0]
 
-client openStackRest provides keystone
+client openStackRest provides keystone, keystoneClient
 ```
 
 #### Generation
@@ -39,13 +44,27 @@ $ scala rapido_2.10-0.1.0.jar --lang python --api keystone.spec --out openstack.
 #### Using the API
 
 ``` python
-$ python
-python
-Python 2.7.5 (default, Aug 25 2013, 00:04:04)
-Type "help", "copyright", "credits" or "license" for more information.
->>> from openstack import *
->>> os = openStackRest("myhost:5000")
-os = openStackRest("myhost:5000")
->>> os.keystone().authenticate({"username":"...", "password":"..."})
-{"access":{...}}
+from openStack import *
+
+api = openStackRest("myhost:5000")
+keystone = api.keystone()
+
+auth = Authentication().username('myself').password('mypass').tenantName("mytenant")
+token = Token(keystone.authenticate(auth))
+
+keystoneClient = api.keystoneClient(token, AuthToken().X_Auth_Token(token.id()))
+
+endpoints = keystoneClient.endpoints()
+
+print "Endpoints:"
+for endpoint in endpoints['endpoints']:
+    print("  " + endpoint['name'] + " => " + endpoint['adminURL'])
+print
+
+tenants = keystoneClient.tenants()
+
+print "Tenants:"
+for tenant in tenants['tenants']:
+    print("  " + tenant['name'] + " => " + tenant['id'])
+print
 ```
