@@ -43,7 +43,7 @@ $ scala rapido_2.10-0.1.0.jar --lang python --api keystone.spec --out openStack.
 
 #### Using the API
 
-``` python
+```python
 from openStack import *
 
 api = openStackRest("myhost:5000")
