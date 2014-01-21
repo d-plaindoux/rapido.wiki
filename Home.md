@@ -39,12 +39,12 @@ type Tenants = { @get(values) tenants: { name: string, id: string }* }
 
 service keystone [v2.0/tokens] {
     authenticate: Authentication => Token or Error = POST BODY[Authentication]
- }
+}
 
 service keystoneClient(Token, AuthToken) [v2.0] {
     endpoints: => Endpoints or Error = GET[tokens/<access.token.id>/endpoints] HEADER[AuthToken]
     tenants: => Tenants or Error = GET[tenants] HEADER[AuthToken]
- }
+}
 
 client openStackRest provides keystone, keystoneClient
 ```
