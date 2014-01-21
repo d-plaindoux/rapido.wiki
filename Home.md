@@ -12,10 +12,10 @@ OpenStack.
 type Authentication = { 
    auth:{ 
       passwordCredentials: { 
-         @get username:string, 
-         @get password:string 
+         @set username:string, 
+         @set password:string 
       }, 
-      @get tenantName:string? 
+      @set tenantName:string? 
    } 
 }
 
@@ -31,11 +31,11 @@ type Token = {
 
 type Error = { error:{ code:int, title:string, message:string } }
 
-type AuthToken = { @get(token) 'X-Auth-Token':string }
+type AuthToken = { @{set,get}(token) 'X-Auth-Token':string }
 
-type Endpoints = { @get endpoints:{ name:string, adminURL:string }* }
+type Endpoints = { @get(values) endpoints:{ name:string, adminURL:string }* }
 
-type Tenants = { @get tenants: { name: string, id: string }* }
+type Tenants = { @get(values) tenants: { name: string, id: string }* }
 
 service keystone [v2.0/tokens] {
     authenticate: Authentication => Token or Error = POST BODY[Authentication]
@@ -66,22 +66,22 @@ from openStack import *
 api = openStackRest("myhost:5000")
 keystone = api.keystone()
 
-auth = Authentication().username('myself').password('mypass').tenantName("mytenant")
+auth = Authentication(username='myself', password='bypass', tenantName"mytenant")
 token = Token(keystone.authenticate(auth))
 
-keystoneClient = api.keystoneClient(token, AuthToken().X_Auth_Token(token.id()))
+keystoneClient = api.keystoneClient(token, AuthToken(token=token.id())
 
 endpoints = keystoneClient.endpoints()
 
 print "Endpoints:"
-for endpoint in endpoints['endpoints']:
+for endpoint in endpoints.values():
     print "  %s => %s" % (endpoint['name'], endpoint['adminURL'])
 print
 
 tenants = keystoneClient.tenants()
 
 print "Tenants:"
-for tenant in tenants['tenants']:
+for tenant in tenants.values():
     print "  %s => %s" % (tenant['name'], tenant['id'])
 print
 ```
