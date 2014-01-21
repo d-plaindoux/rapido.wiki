@@ -67,7 +67,7 @@ api = openStackRest("myhost:5000")
 keystone = api.keystone()
 
 auth = Authentication(username='myself', password='bypass', tenantName"mytenant")
-token = Token(keystone.authenticate(auth))
+token = keystone.authenticate(auth)
 
 keystoneClient = api.keystoneClient(token, AuthToken(token=token.id()))
 
