@@ -67,18 +67,18 @@ api = openStackRest("myhost:5000")
 keystone = api.keystone()
 
 auth = Authentication(username='myself', password='bypass', tenantName"mytenant")
-token = keystone.authenticate(auth)
+token = Token(keystone.authenticate(auth))
 
 keystoneClient = api.keystoneClient(token, AuthToken(token=token.id()))
 
-endpoints = keystoneClient.endpoints()
+endpoints = Endpoints(keystoneClient.endpoints())
 
 print "Endpoints:"
 for endpoint in endpoints.values():
     print "  %s => %s" % (endpoint['name'], endpoint['adminURL'])
 print
 
-tenants = keystoneClient.tenants()
+tenants = Tenants(keystoneClient.tenants())
 
 print "Tenants:"
 for tenant in tenants.values():
