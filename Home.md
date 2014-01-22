@@ -68,7 +68,7 @@ keystone = api.keystone()
 auth = Authentication(username='myself', password='bypass', tenantName"mytenant")
 token = Token(keystone.authenticate(auth))
 
-keystoneClient = api.keystoneClient(token, AuthToken(token=token.id()))
+keystoneClient = api.keystoneClient(token)
 
 endpoints = Endpoints(keystoneClient.endpoints())
 
