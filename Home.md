@@ -27,7 +27,7 @@ type Token = {
          id:string 
       } 
    },
-   virtual 'X-Auth-Token': [<access.token.id>]
+   virtual 'X-Auth-Token' = [<access.token.id>]
 }
 
 type AuthToken = { 'X-Auth-Token':string }
