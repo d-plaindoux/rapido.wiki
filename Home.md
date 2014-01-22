@@ -27,16 +27,13 @@ type Token = {
          id:string 
       } 
    },
-
    virtual 'X-Auth-Token': [<access.token.id>]
 }
 
+type AuthToken = { 'X-Auth-Token':string }
 type Error = { error:{ code:int, title:string, message:string } }
 
-type AuthToken = { 'X-Auth-Token':string }
-
 type Endpoints = { @get(values) endpoints:{ name:string, adminURL:string }* }
-
 type Tenants = { @get(values) tenants: { name: string, id: string }* }
 
 service keystone [v2.0/tokens] {
