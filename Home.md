@@ -59,6 +59,10 @@ $ scala rapido_2.10-0.1.0.jar --lang python --api keystone.spec --out openStack.
 
 #### Using the API
 
+Finally such API can be used calling authentication and therefore endpoints and tenants
+can be easily retrieved. Notice the `AuthToken` is inferred using virtual attribute defined
+in the `Token` type definition. 
+
 ```python
 from openStack import *
 
