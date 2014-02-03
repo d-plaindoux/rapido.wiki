@@ -64,24 +64,24 @@ can be easily retrieved. Notice the `AuthToken` is inferred using virtual attrib
 in the `Token` type definition. 
 
 ```python
-from openStack import *
+from openStack import clients, types
 
 api = openStackRest("myhost:5000")
 keystone = api.keystone()
 
 auth = Authentication(username='myself', password='bypass', tenantName"mytenant")
-token = Token(keystone.authenticate(auth))
+token = keystone.authenticate(auth)
 
 keystoneClient = api.keystoneClient(token)
 
-endpoints = Endpoints(keystoneClient.endpoints())
+endpoints = keystoneClient.endpoints()
 
 print "Endpoints:"
 for endpoint in endpoints.values():
     print "  %s => %s" % (endpoint['name'], endpoint['adminURL'])
 print
 
-tenants = Tenants(keystoneClient.tenants())
+tenants = keystoneClient.tenants()
 
 print "Tenants:"
 for tenant in tenants.values():
