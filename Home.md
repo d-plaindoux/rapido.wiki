@@ -69,7 +69,7 @@ from openStack import clients, types
 api = openStackRest("myhost:5000")
 keystone = api.keystone()
 
-auth = Authentication(username='myself', password='bypass', tenantName"mytenant")
+auth = types.Authentication(username='myself', password='bypass', tenantName"mytenant")
 token = keystone.authenticate(auth)
 
 keystoneClient = api.keystoneClient(token)
