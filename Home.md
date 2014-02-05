@@ -53,7 +53,7 @@ client openStackRest provides keystone, keystoneClient
 Once this definition is available we can generate the corresponding API in Python for example.
 
 ``` shell
-$ scala rapido_2.10-0.1.0.jar --lang python --api keystone.spec --out openStack.py
+$ java -jar rapido_0.1.0.jar --lang python --api keystone.spec --out openStack.py
 ...
 ```
 
