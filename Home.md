@@ -4,7 +4,7 @@ used for API code generation targeting languages like Python, Scala, ...
 ### The grammar
 
 ```
-spec       ::= typedef | servicedef | clientdef
+spec       ::= (typedef | servicedef | clientdef)*
 
 typedef    ::= "type" IDENT "=" object
 object     ::= (IDENT | record) (with (IDENT |record))*
