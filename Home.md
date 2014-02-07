@@ -58,10 +58,17 @@ type Token = {
 }
 
 type AuthToken = { 'X-Auth-Token':string }
-type Error = { error:{ code:int, title:string, message:string } }
+type Error = { 
+    error:{ code:int, title:string, message:string } 
+}
 
-type Endpoints = { @get(values) endpoints:{ name:string, adminURL:string }* }
-type Tenants = { @get(values) tenants: { name: string, id: string }* }
+type Endpoints = { 
+    @get(values) endpoints:{ name:string, adminURL:string }* 
+}
+
+type Tenants = { 
+    @get(values) tenants: { name: string, id: string }* 
+}
 
 service keystone [v2.0/tokens] {
     authenticate: Authentication => Token or Error = POST BODY[Authentication]
