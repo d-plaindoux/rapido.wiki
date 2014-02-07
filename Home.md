@@ -8,12 +8,13 @@ spec       ::= (typedef | servicedef | clientdef)*
 
 typedef    ::= "type" IDENT "=" object
 object     ::= (IDENT | record) (with (IDENT |record))*
-record     ::= "{" (attribute ("," attribute )*)? "}"
-attname    ::= IDENT | STRING
+record     ::= "{" attributes? "}"
+attributes ::= attribute ("," attributes)?
 attribute  ::= modifier? attname ":" type
              | "virtual" attname "=" "[" generator "]"
-modifier   ::= "@" ("get" | "set" | "{" "get" "," "set" "}")?  ("(" IDENT ")")?
 type       ::= object | type "*" | type "?"
+attname    ::= IDENT | STRING
+modifier   ::= "@" ("get" | "set" | "{" "get" "," "set" "}")?  ("(" IDENT ")")?
 generator  ::= ([^<\]]+ | "<" IDENT ("." IDENT)* ">")*
 
 servicedef ::= "service" IDENT ("(" IDENT ("," IDENT)* ")")? generator "{" service* "}"
