@@ -1,6 +1,31 @@
 rAPIdo provides a convenient way for Rest API definition. This is done using a DSL which is 
 used for API code generation targeting languages like Python, Scala, ...
 
+### The grammar
+
+```
+spec       ::= typedef | servicedef | clientdef
+
+typedef    ::= "type" IDENT "=" object
+object     ::= (IDENT | record) (with (IDENT |record))*
+record     ::= "{" (attribute ("," attribute )*)? "}"
+attname    ::= IDENT | STRING
+attribute  ::= modifier? attname ":" type
+             | "virtual" attname "=" "[" generator "]"
+modifier   ::= "@" ("get" | "set" | "{" "get" "," "set" "}")?  ("(" IDENT ")")?
+type       ::= object | type "*" | type "?"
+generator  ::= ([^<\]]+ | "<" IDENT ("." IDENT)* ">")*
+
+servicedef ::= "service" IDENT ("(" IDENT ("," IDENT)* ")")? generator "{" service* "}"
+service    ::= IDENT ":" IDENT? "=>" IDENT ("or IDENT) = directive
+directive  ::= ("POST"|"GET"|"PUT"|"DELETE"|STRING) generator? header? params? body?
+header     ::= "HEADER" ("[" object "]")? 
+params     ::= "PARAMS" ("[" object "]")? 
+body       ::= "BODY" ("[" object "]")?
+
+client     ::= "client" IDENT "provides" IDENT ("," IDENT)*
+```
+
 ### Example: OpenStack Keystone
 
 #### Specification
