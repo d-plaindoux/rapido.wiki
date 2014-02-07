@@ -100,7 +100,7 @@ in the `Token` type definition.
 from openStack import clients, types
 
 os = clients.openStackRest("myhost:5000")
-auth = types.Authentication(username='myself', password='bypass', tenantName"mytenant")
+auth = types.Authentication(username='myself', password='mypass', tenantName"mytenant")
 token = os.keystone().authenticate(auth)
 
 keystoneClient = os.keystoneClient(token)
