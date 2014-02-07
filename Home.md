@@ -11,11 +11,12 @@ object     ::= (IDENT | record) (with (IDENT |record))*
 record     ::= "{" attributes? "}"
 attributes ::= attribute ("," attributes)?
 attribute  ::= modifier? attname ":" type
-             | "virtual" attname "=" "[" generator "]"
+             | "virtual" attname "=" generator
 type       ::= object | type "*" | type "?"
 attname    ::= IDENT | STRING
 modifier   ::= "@" ("get" | "set" | "{" "get" "," "set" "}")?  ("(" IDENT ")")?
-generator  ::= ([^<\]]+ | "<" IDENT ("." IDENT)* ">")*
+
+generator  ::= "[" ([^<\]]+ | "<" IDENT ("." IDENT)* ">")* "]"
 
 servicedef ::= "service" IDENT ("(" IDENT ("," IDENT)* ")")? generator "{" service* "}"
 service    ::= IDENT ":" IDENT? "=>" IDENT ("or IDENT) = directive
