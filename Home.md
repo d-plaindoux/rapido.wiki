@@ -75,13 +75,19 @@ service keystoneClient(Token) [v2.0] {
 client openStackRest provides keystone, keystoneClient
 ```
 
-#### Generation
+#### Generation process
 
-Once this definition is available we can generate the corresponding API in Python for example.
+Once this definition is available we can generate the corresponding API in `Python` for example.
 
 ``` shell
-$ java -jar rapido_0.1.0.jar --lang python --api keystone.spec --out openStack.py
-...
+$ java -jar rapido_0.1.0.jar --lang python --api keystone.spec --out openStack
+[generate] File ./openStack/core/types.py
+[generate] File ./openStack/core/services.py
+[generate] File ./openStack/core/__init__.py
+[generate] File ./openStack/types.py
+[generate] File ./openStack/services.py
+[generate] File ./openStack/clients.py
+[generate] File ./openStack/__init__.py
 ```
 
 #### Using the API
@@ -93,13 +99,11 @@ in the `Token` type definition.
 ```python
 from openStack import clients, types
 
-api = openStackRest("myhost:5000")
-keystone = api.keystone()
-
+os = clients.openStackRest("myhost:5000")
 auth = types.Authentication(username='myself', password='bypass', tenantName"mytenant")
-token = keystone.authenticate(auth)
+token = os.keystone().authenticate(auth)
 
-keystoneClient = api.keystoneClient(token)
+keystoneClient = os.keystoneClient(token)
 
 endpoints = keystoneClient.endpoints()
 
