@@ -21,9 +21,9 @@ generator  ::= "[" ([^<\]]+ | "<" IDENT ("." IDENT)* ">")* "]"
 servicedef ::= "service" IDENT ("(" IDENT ("," IDENT)* ")")? generator "{" service* "}"
 service    ::= IDENT ":" IDENT? "=>" IDENT ("or IDENT) = directive
 directive  ::= ("POST"|"GET"|"PUT"|"DELETE"|STRING) generator? header? params? body?
-header     ::= "HEADER" ("[" object "]")? 
-params     ::= "PARAMS" ("[" object "]")? 
-body       ::= "BODY" ("[" object "]")?
+header     ::= "HEADER" ("[" IDENT "]")? 
+params     ::= "PARAMS" ("[" IDENT "]")? 
+body       ::= "BODY" ("[" IDENT "]")?
 
 client     ::= "client" IDENT "provides" IDENT ("," IDENT)*
 ```
