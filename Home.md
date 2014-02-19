@@ -53,11 +53,13 @@ type Token = {
          expires:string, 
          id:string 
       } 
-   },
+   }
+}
+
+type AuthToken = { 
    virtual 'X-Auth-Token' = [<access.token.id>]
 }
 
-type AuthToken = { 'X-Auth-Token':string }
 type Error = { 
     error:{ code:int, title:string, message:string } 
 }
