@@ -38,13 +38,13 @@ OpenStack.
 ```
 type Authentication = { 
    auth:{ 
-      passwordCredentials: { @set username:string, @set password:string }, 
+      passwordCredentials: { @set username: string, @set password: string }, 
       @set tenantName:string? 
    }
 }
 
 type Token = { 
-   access:{ token: { issued_at:string, expires:string, id:string }}
+   access:{ token: { issued_at: string, expires: string, id: string }}
 }
 
 type AuthToken = { 
