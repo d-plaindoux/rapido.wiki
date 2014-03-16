@@ -19,7 +19,7 @@ modifier   ::= "@" ("get" | "set" | "{" "get" "," "set" "}")?  ("(" IDENT ")")?
 generator  ::= "[" ([^<\]]+ | "<" IDENT ("." IDENT)* ">")* "]"
 
 servicedef ::= "service" IDENT ("(" IDENT ("," IDENT)* ")")? generator "{" service* "}"
-service    ::= IDENT ":" IDENT? "=>" IDENT ("or IDENT) = directive
+service    ::= IDENT ":" IDENT? "=>" IDENT = directive
 directive  ::= ("POST"|"GET"|"PUT"|"DELETE"|STRING) generator? header? params? body?
 header     ::= "HEADER" ("[" IDENT "]")? 
 params     ::= "PARAMS" ("[" IDENT "]")? 
@@ -77,8 +77,8 @@ service keystone [v2.0/tokens] {
 }
 
 service keystoneClient(Token) [v2.0] {
-    endpoints: => Endpoints or Error = GET[tokens/<access.token.id>/endpoints] HEADER[AuthToken]
-    tenants: => Tenants or Error = GET[tenants] HEADER[AuthToken]
+    endpoints: => Endpoints = GET[tokens/<access.token.id>/endpoints] HEADER[AuthToken]
+    tenants  : => Tenants   = GET[tenants] HEADER[AuthToken]
 }
 
 client openStackRest provides keystone, keystoneClient
