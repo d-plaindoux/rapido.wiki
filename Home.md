@@ -60,10 +60,6 @@ type AuthToken = {
    virtual 'X-Auth-Token' = [<access.token.id>]
 }
 
-type Error = { 
-    error:{ code:int, title:string, message:string } 
-}
-
 type Endpoints = { 
     @get(values) endpoints:{ name:string, adminURL:string }* 
 }
