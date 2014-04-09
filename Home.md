@@ -48,15 +48,15 @@ type Token = {
 }
 
 type AuthToken = { 
-   virtual 'X-Auth-Token' = [<access.token.id>]
+   virtual 'X-Auth-Token' = [<access.token.id> ]
 }
 
 type Endpoints = { 
-    @get(values) endpoints:{ name:string, adminURL:string }* 
+    @get(values) endpoints: [ { name:string, adminURL:string } ]
 }
 
 type Tenants = { 
-    @get(values) tenants: { name: string, id: string }* 
+    @get(values) tenants: [ { name: string, id: string } ]
 }
 
 service keystone [v2.0/tokens] {
