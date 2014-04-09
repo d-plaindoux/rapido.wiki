@@ -12,7 +12,7 @@ record     ::= "{" attributes? "}"
 attributes ::= attribute ("," attributes)?
 attribute  ::= modifier? attname ":" type
              | "virtual" attname "=" generator
-type       ::= object | type "*" | type "?"
+type       ::= object | "[" type "]" | type "?"
 attname    ::= IDENT | STRING
 modifier   ::= "@" ("get" | "set" | "{" "get" "," "set" "}")?  ("(" IDENT ")")?
 
